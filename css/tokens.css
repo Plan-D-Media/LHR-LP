@@ -1,0 +1,71 @@
+/* LUMORA laser hair removal landing page: design tokens.
+   Every value is taken from the approved design. Use these names; do not add new colours or sizes. */
+@font-face { font-family: "Marcellus"; font-weight: 400; font-style: normal; font-display: swap; src: url("../assets/fonts/marcellus-400.woff2") format("woff2"); }
+@font-face { font-family: "Manrope"; font-weight: 200 800; font-style: normal; font-display: swap; src: url("../assets/fonts/manrope-variable.woff2") format("woff2"); }
+
+:root {
+  /* Brand blues, sampled from the LUMORA logo */
+  --navy-950: #031D2A;   /* footer */
+  --navy-900: #062638;   /* laser section */
+  --navy-800: #062B40;   /* headings, strong text, input text */
+  --navy-700: #0A3A57;   /* selected chip, active consulting day */
+  --navy-600: #123F5B;   /* chip text, doctor role, notice text */
+  --blue-600: #0B5FB8;   /* buttons, links, line icons. The only action colour */
+  --blue-700: #064A93;   /* button and link hover, text on the white button */
+  --blue-500: #2F86C6;   /* step numerals, centre of the hero crescent */
+  --blue-400: #5FB0EC;   /* focus ring only */
+
+  /* Text */
+  --text: #35505F;       /* body */
+  --text-muted: #4C6575; /* small notes, inactive day letters */
+  --on-dark: #C9DDEB;    /* body on the laser section */
+  --on-dark-muted: #A9C4D6; /* caption on the laser section */
+  --on-dark-footer: #B4CBDA;
+  --on-dark-closing: #DCEAF4; /* base text colour of the closing band */
+  --error: #A32020;
+
+  /* Surfaces and lines */
+  --white: #FFFFFF;
+  --ice: #EEF4F9;        /* tinted sections, row hover, inactive day */
+  --notice: #E9F2F9;     /* form notices */
+  --line: #B9CDDA;       /* list and table rules */
+  --line-soft: #DCE7EF;  /* header rule, hero rule */
+  --line-mid: #C6D6E1;   /* header logo divider, phone bar rule */
+  --line-field: #8FAABB; /* chip and input outline, second suitability rule */
+  --line-dark: #2C5A76;  /* rule on the laser section */
+  --line-footer: #1E4257;
+
+  /* Laser diagram only. The light beams use the rgba gradients in the reference markup */
+  --dg-air: #0B3850;
+  --dg-surface: #8DB8D4;
+  --dg-mid: #2C6A92;
+  --dg-deep: #174B6B;
+  --dg-hair: #031A27;
+  --dg-handpiece: #F4F8FB;
+  --dg-lens: #4FA6E4;
+
+  /* Gradients: the metallic sweep of the logo lettering */
+  --grad-panel: linear-gradient(155deg, #03212F 0%, #0A3A57 34%, #1C6AA4 56%, #0A3552 76%, #03212F 100%);
+  --grad-crescent: linear-gradient(180deg, #04293C 0%, #2F86C6 50%, #04293C 100%);
+  --grad-closing: linear-gradient(155deg, #03212F 0%, #0A3A57 40%, #1C6AA4 68%, #0A3552 100%);
+
+  /* Type */
+  --font-display: "Marcellus", Georgia, serif;                 /* weight 400 only */
+  --font-body: "Manrope", "Segoe UI", Arial, sans-serif;       /* 400, 600, 700 */
+  --h1: clamp(38px, 3.8cqw, 54px);
+  --h2: clamp(32px, 3.2cqw, 46px);
+  --h2-closing: clamp(34px, 3.6cqw, 52px);
+  --h2-panel: clamp(28px, 2.6cqw, 36px);
+
+  /* Shape */
+  --r-pill: 999px;
+  --r-media: 24px;       /* photos, laser diagram, EMI panel */
+  --r-card: 22px;        /* form card */
+  --r-field: 12px;       /* inputs and notices */
+  --shadow-card: 0 24px 60px rgba(2, 24, 36, 0.35); /* form card only */
+
+  /* Layout */
+  --container: 1240px;   /* includes 24px side padding, so content is 1192px */
+  --gutter: 24px;
+  --section-y: 104px;    /* 64px at 620px and below */
+}

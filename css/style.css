@@ -1,0 +1,1304 @@
+/* ==========================================================================
+   LUMORA — Laser Hair Removal landing page
+   Every value here comes from lumora-lhr-handoff/reference/*.html, moved out
+   of the inline attributes into named classes. Colours, gradients, radii and
+   type sizes come from css/tokens.css; nothing is invented.
+   ========================================================================== */
+
+/* ---------- Base ---------- */
+
+body { margin: 0; }
+
+/* A class that sets `display` would otherwise beat the user-agent rule for the
+   hidden attribute, which is how the inactive form step is taken out of the
+   layout, the tab order and the accessibility tree. */
+[hidden] { display: none !important; }
+
+/* The page root. container-type makes every breakpoint below a container
+   query, so widths match the reference whatever the viewport chrome does. */
+.lm {
+  container-type: inline-size;
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--white);
+}
+
+.lm h1,
+.lm h2,
+.lm h3 {
+  font-family: var(--font-display);
+  font-weight: 400; /* Marcellus has one weight — never let the browser fake bold */
+  text-wrap: balance;
+}
+
+.lm p { text-wrap: pretty; }
+.lm button,
+.lm input { font-family: inherit; }
+
+a { color: var(--blue-600); }
+a:hover { color: var(--blue-700); }
+
+.lm a:focus-visible,
+.lm button:focus-visible,
+.lm input:focus-visible,
+.lm summary:focus-visible {
+  outline: 3px solid var(--blue-400);
+  outline-offset: 3px;
+}
+
+/* ---------- Shared layout ---------- */
+
+.container {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  box-sizing: border-box;
+}
+
+.sec { padding: var(--section-y) 0; }
+.stack { display: flex; flex-direction: column; }
+
+/* ---------- Buttons ---------- */
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 54px;
+  padding: 0 30px;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: var(--blue-600);
+  color: var(--white);
+  font-size: 17px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.lm .cta:hover {
+  background: var(--blue-700);
+  color: var(--white);
+}
+
+.cta--head {
+  min-height: 48px;
+  padding: 0 24px;
+  font-size: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.cta--block {
+  justify-content: center;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.cta--start { align-self: flex-start; }
+.cta--fixed { flex: none; }
+
+/* White button — the closing band only */
+.cta--white {
+  min-height: 58px;
+  padding: 0 34px;
+  background: var(--white);
+  color: var(--blue-700);
+  font-size: 18px;
+}
+.lm .cta--white:hover {
+  background: var(--white);
+  color: var(--blue-700);
+}
+
+/* Outline button — the doctor rows only */
+.btn-outline {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 24px;
+  border: 1.5px solid var(--blue-600);
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--blue-600);
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* ---------- Header ---------- */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--white);
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.site-header__inner {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 10px var(--gutter);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.brand { display: flex; align-items: center; gap: 22px; }
+.brand__logo { width: 110px; height: 64px; object-fit: contain; display: block; }
+
+.house {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-left: 22px;
+  border-left: 1px solid var(--line-mid);
+}
+
+.house__label { font-size: 13px; line-height: 1.3; color: var(--text-muted); }
+.house__logo { width: 113px; height: 40px; object-fit: contain; display: block; }
+
+/* ---------- Hero ---------- */
+
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  overflow: hidden;
+  background: var(--white);
+}
+
+.herocopy {
+  flex: 1 1 500px;
+  min-width: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 24px;
+  /* Inner edge lines up with .container across the whole page */
+  padding: 64px var(--gutter) 64px max(var(--gutter), calc((100cqw - 1192px) / 2));
+}
+
+.hero__title {
+  margin: 0;
+  font-size: var(--h1);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  color: var(--navy-800);
+}
+
+.hero__lead {
+  margin: 0;
+  max-width: 480px;
+  font-size: 19px;
+  line-height: 1.6;
+}
+
+.hero__points {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 470px;
+  color: var(--navy-800);
+}
+
+.hero__points li { display: flex; gap: 14px; align-items: flex-start; }
+.hero__points strong { font-weight: 700; }
+
+.hero__address {
+  margin: 0;
+  max-width: 470px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line-soft);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.hero__panelside {
+  flex: 1 1 560px;
+  min-width: 0;
+  position: relative;
+  display: flex;
+}
+
+/* Two layers behind the form card: the crescent sits 24px further left than
+   the panel, so the lighter strip tapers to a point at top and bottom. */
+.arc {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: -24px;
+  border-radius: 170px 0 0 170px / 50% 0 0 50%;
+  background: var(--grad-crescent);
+}
+
+.panel {
+  position: absolute;
+  inset: 0;
+  border-radius: 146px 0 0 146px / 50% 0 0 50%;
+  background: var(--grad-panel);
+}
+
+.sign {
+  position: absolute;
+  left: -46px;
+  bottom: 44px;
+  width: 184px;
+  height: 184px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 6px solid var(--white);
+  object-fit: cover;
+}
+
+.formwrap {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 48px max(var(--gutter), calc((100cqw - 1192px) / 2)) 48px 160px;
+  scroll-margin-top: 84px;
+}
+
+/* ---------- Form card ---------- */
+
+.card {
+  width: 100%;
+  max-width: 440px;
+  box-sizing: border-box;
+  background: var(--white);
+  border-radius: var(--r-card);
+  padding: 30px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  box-shadow: var(--shadow-card); /* the only shadow on the page */
+}
+
+.card__head { display: flex; flex-direction: column; gap: 6px; }
+
+.card__title {
+  margin: 0;
+  font-size: 30px;
+  line-height: 1.2;
+  color: var(--navy-800);
+}
+
+.card__sub { margin: 0; font-size: 15px; line-height: 1.5; }
+
+.form-step { display: flex; flex-direction: column; gap: 20px; }
+.form-step--two { gap: 16px; }
+
+.fieldgroup { display: flex; flex-direction: column; gap: 10px; }
+
+.fieldgroup__label {
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--navy-800);
+}
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.chip {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: var(--r-pill);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1.5px solid var(--line-field);
+  background: var(--white);
+  color: var(--navy-600);
+}
+
+.chip--tight { padding: 0 14px; } /* visit timing */
+
+.chip[aria-pressed="true"] {
+  border-color: var(--navy-700);
+  background: var(--navy-700);
+  color: var(--white);
+}
+
+.notice {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: var(--r-field);
+  background: var(--notice);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--navy-600);
+}
+
+.notice--summary { padding: 10px 14px; }
+
+.linkbtn {
+  min-height: 32px;
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  color: var(--blue-600);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--navy-800);
+}
+
+.field input {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1.5px solid var(--line-field);
+  border-radius: var(--r-field);
+  font-size: 16px; /* 16px keeps iPhones from zooming the page on focus */
+  color: var(--navy-800);
+  background: var(--white);
+  font-weight: 400;
+}
+
+.consent {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.consent input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 1px 0 0;
+  accent-color: var(--blue-600);
+}
+
+.form-error {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--error);
+}
+
+.form-legal {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+/* Honeypot: off-screen rather than display:none, which bots detect and skip.
+   Never required, never validated, no text node of its own. */
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.form-done {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+}
+
+.form-done__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 26px;
+  line-height: 1.25;
+  color: var(--navy-800);
+}
+
+.form-done p { margin: 0; }
+
+/* ---------- Areas We Treat ---------- */
+
+.sec-head {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 620px;
+}
+
+.sec-head--wide { max-width: 700px; }
+
+.h2 {
+  margin: 0;
+  font-size: var(--h2);
+  line-height: 1.15;
+  color: var(--navy-800);
+}
+
+.h2--capped { max-width: 720px; }
+.sec-intro { margin: 0; font-size: 18px; }
+
+.sec-body { display: flex; flex-direction: column; gap: 40px; }
+.sec-body--44 { gap: 44px; }
+.sec-body--48 { gap: 48px; }
+
+.area-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr));
+  column-gap: 64px;
+  border-top: 1px solid var(--line);
+}
+
+.area {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 22px 8px;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+  color: var(--text);
+}
+
+.lm .area:hover { background: var(--ice); }
+
+.area__text { display: flex; flex-direction: column; gap: 4px; }
+
+.area__name {
+  font-family: var(--font-display);
+  font-size: 28px;
+  line-height: 1.2;
+  color: var(--navy-800);
+}
+
+.area__desc { font-size: 16px; line-height: 1.5; }
+
+.ico { flex: none; }
+
+/* ---------- Titanium laser ---------- */
+
+.sec--laser {
+  background: var(--navy-900);
+  color: var(--on-dark);
+}
+
+.laser-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 56px 64px;
+  align-items: center;
+}
+
+.laser-media {
+  flex: 999 1 620px;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 28px 20px;
+}
+
+.laser-figure {
+  margin: 0;
+  flex: 1 1 300px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.laser-photo {
+  display: block;
+  width: 100%;
+  height: 520px;
+  object-fit: cover;
+  object-position: 12% 50%;
+  border-radius: var(--r-media);
+}
+
+.laser-copy {
+  flex: 1 1 400px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.h2--on-dark { color: var(--white); }
+
+.laser-lead {
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.6;
+  color: var(--white);
+}
+
+.laser-copy p { margin: 0; }
+
+.laser-sub {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line-dark);
+}
+
+.h3-dark {
+  margin: 0;
+  font-size: 26px;
+  line-height: 1.25;
+  color: var(--white);
+}
+
+/* Laser diagram — built in HTML and CSS, never an image */
+.diagram {
+  position: relative;
+  height: 520px;
+  border-radius: var(--r-media);
+  overflow: hidden;
+  background: var(--dg-air);
+}
+
+.diagram__surface { position: absolute; left: 0; right: 0; top: 148px; height: 24px; background: var(--dg-surface); }
+.diagram__mid { position: absolute; left: 0; right: 0; top: 172px; height: 226px; background: var(--dg-mid); }
+.diagram__deep { position: absolute; left: 0; right: 0; top: 398px; bottom: 0; background: var(--dg-deep); }
+
+.diagram__beams {
+  position: absolute;
+  inset: 0;
+  padding: 0 7%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.diagram__col { position: relative; }
+
+.beam {
+  position: absolute;
+  left: 50%;
+  top: 90px;
+  width: 54px;
+  margin-left: -27px;
+}
+
+.beam--1 { height: 150px; background: linear-gradient(180deg, rgba(190, 230, 255, 0.95), rgba(150, 210, 250, 0.12)); }
+.beam--2 { height: 240px; background: linear-gradient(180deg, rgba(150, 212, 255, 0.95), rgba(110, 190, 245, 0.12)); }
+.beam--3 { height: 340px; background: linear-gradient(180deg, rgba(105, 190, 250, 0.95), rgba(80, 170, 240, 0.14)); }
+
+.follicle { position: absolute; left: 50%; top: 134px; margin-left: -20px; }
+
+.nm {
+  position: absolute;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-weight: 700;
+  font-size: 17px;
+  color: var(--white);
+}
+
+.nm--1 { top: 254px; }
+.nm--2 { top: 345px; }
+.nm--3 { top: 446px; }
+
+.handpiece {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 0;
+  height: 90px;
+  border-radius: 0 0 20px 20px;
+  background: var(--dg-handpiece);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 26px;
+  color: var(--navy-800);
+}
+
+.lens {
+  position: absolute;
+  left: 11%;
+  right: 11%;
+  top: 84px;
+  height: 10px;
+  border-radius: 5px;
+  background: var(--dg-lens);
+}
+
+.laser-caption {
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--on-dark-muted);
+}
+
+/* ---------- Is it right for you ---------- */
+
+.split {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr));
+  gap: 48px 72px;
+}
+
+.split__col { display: flex; flex-direction: column; gap: 20px; }
+
+.h3-rule {
+  margin: 0;
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--blue-600);
+  font-size: 26px;
+  line-height: 1.25;
+  color: var(--navy-800);
+}
+
+.h3-rule--soft { border-bottom-color: var(--line-field); }
+
+.ticks {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  font-size: 18px;
+}
+
+.ticks li { display: flex; gap: 14px; }
+.ico--tick { flex: none; margin-top: 3px; }
+
+.closing-note {
+  margin: 0;
+  max-width: 720px;
+  font-size: 19px;
+  color: var(--navy-800);
+}
+
+/* ---------- How it is planned ---------- */
+
+.sec--ice { background: var(--ice); }
+
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 40px 36px;
+}
+
+.steps li { display: flex; flex-direction: column; gap: 10px; }
+.steps p { margin: 0; }
+
+.step__num {
+  font-family: var(--font-display);
+  font-size: 56px;
+  line-height: 1;
+  color: var(--blue-500);
+}
+
+.step__title {
+  margin: 0;
+  font-size: 25px;
+  line-height: 1.25;
+  color: var(--navy-800);
+}
+
+.emi {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px 48px;
+  padding: clamp(28px, 3.4cqw, 48px);
+  border-radius: var(--r-media);
+  background: var(--white);
+}
+
+.emi__text {
+  flex: 1 1 420px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.emi__title {
+  margin: 0;
+  font-size: var(--h2-panel);
+  line-height: 1.2;
+  color: var(--navy-800);
+}
+
+.emi__copy {
+  margin: 0;
+  max-width: 620px;
+  font-size: 18px;
+}
+
+/* ---------- Dermatologists ---------- */
+
+.doctors { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+
+.doctor {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 22px 40px;
+  padding: 30px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.doctor__id {
+  flex: 1 1 480px;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2cqw, 26px);
+}
+
+.doctor__photo {
+  flex: none;
+  width: clamp(92px, 9cqw, 128px);
+  height: clamp(92px, 9cqw, 128px);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.doctor__text {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.doctor__name {
+  margin: 0;
+  font-size: 28px;
+  line-height: 1.2;
+  color: var(--navy-800);
+}
+
+.doctor__role {
+  margin: 0;
+  font-weight: 600;
+  color: var(--navy-600);
+}
+
+.doctor__quals { margin: 0; font-size: 16px; }
+
+.doctor__when {
+  flex: 1 1 290px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.days {
+  display: flex;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+  line-height: 36px;
+}
+
+.days span {
+  width: 36px;
+  border-radius: 50%;
+  background: var(--ice);
+  color: var(--text-muted);
+}
+
+.days .on {
+  background: var(--navy-700);
+  color: var(--white);
+}
+
+.doctor__days {
+  margin: 0;
+  font-size: 16px;
+  color: var(--navy-800);
+}
+
+/* ---------- Visit Lumora ---------- */
+
+.sec--visit { padding: 0 0 var(--section-y); }
+
+.visit-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px 48px;
+}
+
+.visit-head .h2 { flex: 1 1 420px; }
+
+.visit-address {
+  flex: 1 1 420px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.visit-address p { margin: 0; }
+.visit-address__line { color: var(--navy-800); }
+.visit-address a { font-weight: 700; }
+
+.visit-photos { display: flex; flex-wrap: wrap; gap: 20px; }
+
+.visit-photos__main {
+  flex: 999 1 560px;
+  min-width: 0;
+  width: 100%;
+  height: clamp(240px, 34cqw, 480px);
+  object-fit: cover;
+  object-position: 80% 50%;
+  border-radius: var(--r-media);
+}
+
+.visit-photos__side {
+  flex: 1 1 300px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.visit-photos__side img {
+  width: 100%;
+  height: clamp(240px, 34cqw, 480px);
+  object-fit: cover;
+  object-position: 62% 50%;
+  border-radius: var(--r-media);
+}
+
+/* ---------- Questions ---------- */
+
+.faq-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 36px 72px;
+  align-items: flex-start;
+}
+
+.faq-row .h2 { flex: 1 1 300px; }
+
+.faq {
+  flex: 999 1 560px;
+  min-width: 0;
+  border-top: 1px solid var(--line);
+}
+
+.faq details { border-bottom: 1px solid var(--line); }
+
+.lm summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px 0;
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--navy-800);
+}
+
+.lm summary::-webkit-details-marker { display: none; }
+
+.plus {
+  flex: none;
+  font-size: 28px;
+  line-height: 1;
+  font-weight: 400;
+  color: var(--blue-600);
+  transition: transform 160ms ease;
+}
+
+.lm details[open] .plus { transform: rotate(45deg); }
+
+.faq p { margin: 0; padding: 0 40px 24px 0; }
+
+/* ---------- Closing band ---------- */
+
+.closing {
+  position: relative;
+  overflow: hidden;
+  background: var(--grad-closing);
+  color: var(--on-dark-closing);
+}
+
+.closing__inner {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 88px var(--gutter);
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px 56px;
+}
+
+.closing__text {
+  flex: 1 1 460px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.closing__title {
+  margin: 0;
+  font-size: var(--h2-closing);
+  line-height: 1.12;
+  color: var(--white);
+}
+
+.closing__copy {
+  margin: 0;
+  max-width: 560px;
+  font-size: 19px;
+  color: var(--white);
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  background: var(--navy-950);
+  color: var(--on-dark-footer);
+  font-size: 15px;
+}
+
+.site-footer__inner {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 56px var(--gutter) 40px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.site-footer__top { display: flex; flex-wrap: wrap; gap: 32px 64px; }
+
+.site-footer__logo {
+  flex: none;
+  width: 172px;
+  height: 100px;
+  object-fit: contain;
+}
+
+.site-footer__address { margin: 0; flex: 1 1 300px; min-width: 0; }
+.site-footer__contact { margin: 0; flex: 1 1 260px; min-width: 0; }
+.site-footer__contact a { color: var(--white); }
+.site-footer__contact a.wrap { overflow-wrap: anywhere; }
+
+.site-footer__legal {
+  margin: 0;
+  padding-top: 24px;
+  border-top: 1px solid var(--line-footer);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.site-footer__copy { margin: 0; font-size: 14px; }
+
+/* ---------- Sticky booking bar (620px and below) ---------- */
+
+.bar {
+  display: none;
+  position: sticky; /* never fixed: a fixed child would escape the container */
+  bottom: 0;
+  z-index: 6;
+  padding: 10px 16px;
+  background: var(--white);
+  border-top: 1px solid var(--line-mid);
+}
+
+.bar .cta {
+  display: flex;
+  justify-content: center;
+  min-height: 52px;
+}
+
+/* ---------- Container breakpoints ---------- */
+
+@container (max-width: 1059px) {
+  .lm .panel,
+  .lm .arc { border-radius: 50% 50% 0 0 / 52px 52px 0 0; }
+  .lm .arc { left: 0; top: -12px; }
+  .lm .sign { display: none; }
+  .lm .formwrap { padding: 56px 16px 48px; justify-content: center; }
+  .lm .herocopy { padding: 36px 20px 44px; }
+}
+
+/* ---------- Phone layout: 620px and below ----------
+   DESIGN.md section 5. More picture, fewer words, about half the length of a
+   stacked desktop page. Nothing in here may change the page above 620px. */
+
+@container (max-width: 620px) {
+
+  /* Copy a phone does not need. The words stay in the HTML once; they are
+     simply not shown here. */
+  .lm .dx,
+  .lm .headcta { display: none; }
+
+  .lm .bar { display: block; }
+
+  /* Rhythm: 52px between sections, 20px at the sides, 24px between blocks */
+  .lm .sec { padding-top: 52px; padding-bottom: 52px; }
+  .lm .container { padding: 0 20px; gap: 24px; }
+  .lm h2 { font-size: 29px; } /* every h2, the closing band included */
+  .lm .container p { font-size: 16px; line-height: 1.55; }
+
+  /* Header: Lumora left, Newtown Clinic right, no button */
+  .lm .site-header__inner { padding: 8px 20px; }
+  .lm .brand { flex: 1; justify-content: space-between; }
+  .lm .brand__logo { width: 93px; height: 54px; }
+  .lm .house { border: 0; padding: 0; gap: 8px; }
+  .lm .house__label { font-size: 11.5px; }
+  .lm .house__logo { width: 85px; height: 30px; }
+
+  /* Hero */
+  .lm .herocopy { padding: 28px 20px 68px; gap: 16px; }
+  .lm .hero__title { font-size: min(34px, 8.7cqw); }
+  .lm .hero__lead { font-size: 17px; line-height: 1.5; }
+
+  /* Three facts side by side, icon on top, thin dividers between */
+  .lm .hero__points { flex-direction: row; gap: 0; padding-top: 8px; }
+  .lm .hero__points li {
+    flex: 1 1 0;
+    min-width: 0;
+    flex-direction: column;
+    gap: 8px;
+    padding: 0 9px;
+    border-left: 1px solid var(--line-mid);
+    font-size: min(13px, 3.35cqw);
+    line-height: 1.4;
+  }
+  .lm .hero__points li:first-child { padding-left: 0; border: 0; }
+  .lm .hero__points li:last-child { padding-right: 0; }
+  .lm .hero__points strong { display: block; }
+
+  /* Sign photo returns, centred on the top curve of the blue panel */
+  .lm .sign {
+    display: block;
+    width: 96px;
+    height: 96px;
+    border-width: 4px;
+    left: 50%;
+    top: -54px;
+    bottom: auto;
+    margin-left: -48px;
+    z-index: 1;
+  }
+
+  /* Form card */
+  .lm .formwrap { padding: 62px 14px 40px; }
+  .lm .card { padding: 24px 18px; gap: 18px; }
+  .lm .card__title { font-size: 27px; }
+  .lm .chips { gap: 8px 6px; }
+  .lm .chip { font-size: min(14.5px, 3.7cqw); padding: 0 min(13px, 3.3cqw); }
+  .lm .chips--two { display: grid; grid-template-columns: 1fr 1fr; }
+  .lm .chips--two .chip { padding: 0 4px; }
+
+  /* Areas We Treat: two columns of tiles, no descriptions */
+  .lm .area-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    border: 0;
+  }
+  .lm .area {
+    min-height: 64px;
+    box-sizing: border-box;
+    padding: 0 14px 0 16px;
+    gap: 8px;
+    border: 0;
+    border-radius: 16px;
+    background: var(--ice);
+  }
+  .lm .area__name { font-size: min(21px, 5.2cqw); white-space: nowrap; }
+  .lm .area .ico { width: 20px; height: 20px; }
+
+  /* Titanium laser: heading, one line, then photo and diagram side by side.
+     display:contents lifts the copy out so it can be ordered around the media. */
+  .lm .laser-copy { display: contents; }
+  .lm .laser-copy .h2 { order: 1; width: 100%; }
+  .lm .container .laser-lead { order: 2; font-size: 17px; }
+  .lm .laser-media { order: 3; flex: 0 0 100%; flex-wrap: nowrap; gap: 12px; }
+  .lm .laser-copy > p:not(.laser-lead) { order: 4; }
+  .lm .laser-sub { order: 5; gap: 8px; padding-top: 20px; }
+  .lm .h3-dark { font-size: 22px; }
+  .lm .laser-figure { flex: 1 1 0; gap: 8px; }
+  .lm .laser-photo { height: 264px; border-radius: 18px; }
+  .lm .laser-caption { font-size: 12.5px; }
+
+  /* One copy of the diagram, reduced. 520px x .508 = the 264px of the photo. */
+  .lm .diagram { zoom: .508; border-radius: 35px; }
+  .lm .diagram .nm { font-size: 24px; white-space: nowrap; }
+
+  /* Is Laser Hair Removal Right for You: two ice cards */
+  .lm .split { gap: 12px; }
+  .lm .split__col {
+    gap: 14px;
+    padding: 20px 18px;
+    border-radius: 18px;
+    background: var(--ice);
+  }
+  .lm .h3-rule {
+    font-size: min(18.5px, 4.75cqw);
+    padding: 0;
+    border: 0;
+  }
+  .lm .ticks { gap: 10px; font-size: 16px; line-height: 1.45; }
+  .lm .ticks li { gap: 10px; }
+  .lm .ticks svg { width: 20px; height: 20px; }
+  .lm .container .closing-note { font-size: 17px; }
+
+  /* How Your Treatment Is Planned: vertical timeline */
+  .lm .steps { gap: 22px; }
+  .lm .steps li { position: relative; padding-left: 58px; gap: 2px; }
+  .lm .step__num {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 1;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--navy-700);
+    color: var(--white);
+    font-size: 21px;
+    line-height: 42px;
+    text-align: center;
+  }
+  .lm .steps li:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    left: 20.5px;
+    top: 42px;
+    bottom: -22px;
+    width: 1px;
+    background: var(--line-field);
+  }
+  .lm .step__title { font-size: 21px; }
+
+  /* EMI card, no button */
+  .lm .emi { padding: 22px 20px; border-radius: 18px; }
+  .lm .emi__text { flex-basis: 100%; gap: 8px; }
+  .lm .emi__title { font-size: 24px; }
+
+  /* Dermatologists: one bordered card each */
+  .lm .doctors { gap: 12px; border: 0; }
+  .lm .doctor {
+    gap: 14px 8px;
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    flex-wrap: wrap;
+  }
+  .lm .doctor__id { flex: 1 1 100%; gap: 14px; }
+  .lm .doctor__photo { width: 76px; height: 76px; }
+  .lm .doctor__text { gap: 3px; }
+  .lm .doctor__name { font-size: 22px; }
+  .lm .doctor__when { flex: 1 1 0; gap: 6px; }
+  .lm .doctor .doctor__days { font-size: min(13.5px, 3.45cqw); white-space: nowrap; }
+  .lm .days { gap: 3px; font-size: min(12.5px, 3.2cqw); line-height: min(28px, 6.9cqw); }
+  .lm .days span { width: min(28px, 6.9cqw); }
+  .lm .doctor .btn-outline { min-height: 44px; padding: 0 18px; font-size: 15px; }
+
+  /* Visit Lumora: heading, swipe row of photos, then the address */
+  .lm .sec--visit { padding-top: 0; }
+  .lm .visit-head { display: contents; }
+  .lm .visit-head .h2 { flex: none; }
+  .lm .visit-address { order: 3; flex: none; }
+
+  /* Sideways scrolling with snap. CSS only, no carousel script. The row is
+     focusable so it can be scrolled from the keyboard. */
+  .lm .visit-photos {
+    flex-wrap: nowrap;
+    gap: 10px;
+    margin: 0 -20px;
+    padding: 0 20px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+  .lm .visit-photos::-webkit-scrollbar { display: none; }
+  .lm .visit-photos__main {
+    flex: 0 0 78%;
+    width: 78%;
+    height: 216px;
+    border-radius: 18px;
+    scroll-snap-align: center;
+  }
+  .lm .visit-photos__side { flex: 0 0 52%; }
+  .lm .visit-photos__side img { height: 216px; border-radius: 18px; }
+
+  /* Questions */
+  .lm .faq { flex: none; width: 100%; }
+  .lm summary { padding: 16px 0; font-size: 17px; line-height: 1.4; }
+  .lm .faq p { padding: 0 24px 18px 0; }
+
+  /* Closing band: full-width button. Overrides the .sec padding above. */
+  .lm .closing__inner { padding: 44px 20px; gap: 22px; }
+  .lm .closing__text { flex: 1 1 100%; gap: 10px; }
+  .lm .closing__copy { font-size: 17px; }
+  .lm .closing__inner > .cta--white {
+    width: 100%;
+    box-sizing: border-box;
+    justify-content: center;
+    min-height: 54px;
+  }
+
+  /* Footer: no address, it sits just above */
+  .lm .site-footer__inner { padding: 36px 20px 28px; gap: 20px; }
+  .lm .site-footer__top { gap: 18px; flex-direction: column; }
+  .lm .site-footer__logo { width: 138px; height: 80px; }
+  .lm .site-footer p { flex: none; }
+  .lm .site-footer__legal,
+  .lm .site-footer__copy { font-size: 13px; }
+}
+
+/* The diagram labels need a little more room on the narrowest phones. */
+@container (max-width: 350px) {
+  .lm .diagram .nm { font-size: 20px; letter-spacing: -.01em; }
+}
+
+/* ---------- Motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .lm * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

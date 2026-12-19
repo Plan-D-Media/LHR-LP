@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+
+  <title>Thank You | LUMORA</title>
+  <meta name="description"
+    content="Your laser hair removal consultation request has been received. The Lumora team will call you to confirm your slot with a dermatologist.">
+
+  <link rel="icon" href="assets/images/lumora-logo.webp" type="image/webp">
+
+  <!-- Google tag (gtag.js) — same Google Ads account as the other paid pages -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18407869725"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'AW-18407869725');
+  </script>
+
+  <link rel="preload" href="assets/fonts/marcellus-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/manrope-variable.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    /* The confirmation sits in the same white form card, centred on the hero
+       gradient. Values are the form card's own, from the design tokens. */
+    .ty {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 60cqh;
+      padding: 72px max(var(--gutter), calc((100cqw - 1192px) / 2));
+      background: var(--grad-panel);
+    }
+
+    .ty .card {
+      box-shadow: var(--shadow-card);
+      gap: 16px;
+    }
+
+    .ty .form-done { gap: 16px; }
+
+    @container (max-width: 620px) {
+      /* The same 20px side padding as the phone layout of the landing page.
+         The header, the card and the footer take their phone rules from
+         style.css, because they use the same classes. */
+      .lm .ty { padding: 48px 20px; }
+    }
+  </style>
+
+  <script src="js/thank-you.js" defer></script>
+</head>
+
+<body>
+  <div class="lm">
+
+    <header class="site-header">
+      <div class="site-header__inner">
+        <div class="brand">
+          <img class="brand__logo" src="assets/images/lumora-logo.webp"
+            alt="Lumora Skin, Hair and Aesthetics Clinic" width="440" height="256">
+          <div class="house">
+            <span class="house__label">From the<br>house of</span>
+            <img class="house__logo" src="assets/images/newtown-clinic-logo.webp" alt="The Newtown Clinic" width="452"
+              height="160">
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="ty">
+        <div class="card">
+          <div role="status" class="form-done">
+            <svg width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="#0B5FB8" stroke-width="3"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="28" cy="28" r="25"></circle>
+              <path d="M17 29l8 8 15-17"></path>
+            </svg>
+            <h1 class="form-done__title">Thank you. Your request has reached us.</h1>
+            <p>Our team will call you between 10 AM and 8 PM to confirm your consultation. Please keep your phone
+              nearby.</p>
+            <p>If you can, avoid waxing, threading or plucking the area until you have seen the dermatologist.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <div class="site-footer__top">
+          <img class="site-footer__logo" src="assets/images/lumora-logo-white.webp"
+            alt="Lumora Skin, Hair and Aesthetics Clinic" width="516" height="300" loading="lazy">
+          <p class="site-footer__address">CF/9, Axis Mall, Block-C, The Newtown Clinic, 4th Floor, Shop No. 401, Action
+            Area-IC, New Town, Kolkata 700156, West Bengal</p>
+          <p class="site-footer__contact">Monday to Sunday, 10 AM to 8 PM<br><a class="wrap"
+              href="mailto:lumoraskinandhairclinic@gmail.com">lumoraskinandhairclinic@gmail.com</a><br><a
+              href="https://lumoraskinclinic.com/privacy-policy/">Privacy Policy</a></p>
+        </div>
+        <p class="site-footer__legal">Laser treatment reduces hair growth over a course of sessions. Results vary and no
+          outcome is guaranteed. Possible side effects include redness, burns and changes in skin colour. This page is
+          for general information and does not replace a consultation with a registered medical practitioner.</p>
+        <p class="site-footer__copy">© 2026 Lumora Skin, Hair &amp; Aesthetics Clinic</p>
+      </div>
+    </footer>
+
+  </div>
+</body>
+
+</html>
