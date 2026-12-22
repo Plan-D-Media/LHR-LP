@@ -42,6 +42,7 @@
   <script>window.dataLayer = window.dataLayer || [];</script>
   <script src="js/lead.js" defer></script>
   <script src="js/ui.js" defer></script>
+  <script src="js/call.js" defer></script>
 
   <script type="application/ld+json">
   {
@@ -123,8 +124,8 @@
         <div class="hero__panelside">
           <div class="arc" aria-hidden="true"></div>
           <div class="panel" aria-hidden="true"></div>
-          <img class="sign" src="assets/images/clinic-sign.webp" alt="The Lumora sign at the clinic reception"
-            width="440" height="440">
+          <img class="sign" src="assets/images/lumora-logo.webp" alt="Lumora Skin, Hair &amp; Aesthetics Clinic"
+            width="440" height="256">
 
           <div class="formwrap" id="book">
             <div class="card">
@@ -279,7 +280,7 @@
         <div class="container laser-row">
           <div class="laser-media">
             <figure class="laser-figure">
-              <img class="laser-photo" src="assets/images/soprano-titanium.webp"
+              <img class="laser-photo" src="assets/images/soprano-titanium.jpeg"
                 alt="Soprano Titanium laser by Alma, with its screen and handpiece" width="375" height="522"
                 loading="lazy">
             </figure>
@@ -350,15 +351,11 @@
                 <li><svg class="ico ico--tick" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0B5FB8"
                     stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M4 12.5l5.5 5.5L20 6.5"></path>
-                  </svg><span>People with dark brown or black hair<span class="dx"> on the area</span></span></li>
+                  </svg><span>People with coarse unwanted hair</span></li>
                 <li><svg class="ico ico--tick" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0B5FB8"
                     stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M4 12.5l5.5 5.5L20 6.5"></path>
                   </svg><span>Adults who can complete a course<span class="dx"> of sessions</span></span></li>
-                <li><svg class="ico ico--tick" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0B5FB8"
-                    stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M4 12.5l5.5 5.5L20 6.5"></path>
-                  </svg><span>Those willing to shave, not wax<span class="dx">, between sessions</span></span></li>
               </ul>
             </div>
             <div class="split__col">
@@ -432,63 +429,56 @@
 
             <article class="doctor">
               <div class="doctor__id">
-                <img class="doctor__photo" src="assets/images/dr-akanshya-tibrewal.webp" alt="Dr. Akanshya Tibrewal"
+                <img class="doctor__photo" src="assets/images/dr-nidhi-jindal.webp" alt="Dr. Nidhi Jindal"
                   width="320" height="320" loading="lazy">
                 <div class="doctor__text">
-                  <h3 class="doctor__name">Dr. Akanshya Tibrewal</h3>
+                  <h3 class="doctor__name">Dr. Nidhi Jindal</h3>
+                  <p class="doctor__role dx">Dermatologist</p>
+                  <p class="doctor__quals">MBBS, MD (D.V.L)<span class="dx">, Member, IADVL and International Society of Dermatology</span><br>Reg. No. [WBMC NUMBER]</p>
+                </div>
+              </div>
+              <div class="doctor__when">
+                <div class="days" aria-hidden="true"><span class="on">M</span><span class="on">T</span><span>W</span><span class="on">T</span><span>F</span><span class="on">S</span><span>S</span></div>
+                <p class="doctor__days">Monday, Tuesday, Thursday and Saturday</p>
+              </div>
+              <a class="btn-outline" href="#book" aria-label="Book an Appointment with Dr. Nidhi Jindal"
+                data-doctor="Dr. Nidhi Jindal">Book<span class="dx">&nbsp;an Appointment</span></a>
+            </article>
+
+            <article class="doctor">
+              <div class="doctor__id">
+                <img class="doctor__photo" src="assets/images/dr-rajendrani-mazumder.webp" alt="Dr. Rajendrani Mazumder"
+                  width="320" height="320" loading="lazy">
+                <div class="doctor__text">
+                  <h3 class="doctor__name">Dr. Rajendrani Mazumder</h3>
                   <p class="doctor__role dx">Dermatologist, Cosmetologist and Trichologist</p>
-                  <p class="doctor__quals">MBBS, MD (D.V.L)<br>Reg. No. [WBMC NUMBER]</p>
+                  <p class="doctor__quals">MBBS, MD (D.V.L)<span class="dx">, The West Bengal University of Health Sciences</span><br>Reg. No. [WBMC NUMBER]</p>
                 </div>
               </div>
               <div class="doctor__when">
-                <div class="days" aria-hidden="true"><span>M</span><span
-                    class="on">T</span><span>W</span><span>T</span><span>F</span><span class="on">S</span><span>S</span>
-                </div>
-                <p class="doctor__days">Tuesday and Saturday, 6 to 8 PM</p>
+                <div class="days" aria-hidden="true"><span class="on">M</span><span>T</span><span class="on">W</span><span>T</span><span>F</span><span>S</span><span class="on">S</span></div>
+                <p class="doctor__days">Monday, Wednesday, and 1st and 3rd Sunday</p>
               </div>
-              <a class="btn-outline" href="#book" aria-label="Book an Appointment with Dr. Akanshya Tibrewal"
-                data-doctor="Dr. Akanshya Tibrewal">Book<span class="dx"> an Appointment</span></a>
+              <a class="btn-outline" href="#book" aria-label="Book an Appointment with Dr. Rajendrani Mazumder"
+                data-doctor="Dr. Rajendrani Mazumder">Book<span class="dx">&nbsp;an Appointment</span></a>
             </article>
 
             <article class="doctor">
               <div class="doctor__id">
-                <img class="doctor__photo" src="assets/images/dr-indrashis-podder.webp" alt="Dr. Indrashis Podder"
+                <img class="doctor__photo" src="assets/images/dr-kaushiki-hazra-sarkar.webp" alt="Dr. Kaushiki Hazra Sarkar"
                   width="320" height="320" loading="lazy">
                 <div class="doctor__text">
-                  <h3 class="doctor__name">Dr. Indrashis Podder</h3>
-                  <p class="doctor__role dx">Dermatologist, Aesthetic Dermatologist and Hair-Transplant Surgeon</p>
-                  <p class="doctor__quals">MBBS, MD (D.V.L), DNB (D.V.L)<br>Reg. No. [WBMC NUMBER]</p>
+                  <h3 class="doctor__name">Dr. Kaushiki Hazra Sarkar</h3>
+                  <p class="doctor__role dx">Dermatologist</p>
+                  <p class="doctor__quals">MBBS, MD (D.V.L)<span class="dx">, Fellowship in Injectables, DIAS (ASI)</span><br>Reg. No. [WBMC NUMBER]</p>
                 </div>
               </div>
               <div class="doctor__when">
-                <div class="days" aria-hidden="true"><span
-                    class="on">M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span
-                    class="on">S</span></div>
-                <p class="doctor__days">Monday, and 2nd and 4th Sunday</p>
+                <div class="days" aria-hidden="true"><span>M</span><span>T</span><span class="on">W</span><span>T</span><span>F</span><span class="on">S</span><span>S</span></div>
+                <p class="doctor__days">Wednesday and Saturday</p>
               </div>
-              <a class="btn-outline" href="#book" aria-label="Book an Appointment with Dr. Indrashis Podder"
-                data-doctor="Dr. Indrashis Podder">Book<span class="dx"> an Appointment</span></a>
-            </article>
-
-            <article class="doctor">
-              <div class="doctor__id">
-                <img class="doctor__photo" src="assets/images/dr-shayeri-banerjee.webp" alt="Dr. Shayeri Banerjee"
-                  width="320" height="320" loading="lazy">
-                <div class="doctor__text">
-                  <h3 class="doctor__name">Dr. Shayeri Banerjee</h3>
-                  <p class="doctor__role dx">Aesthetic Dermatologist, Trichologist and Cosmetologist</p>
-                  <p class="doctor__quals">MBBS, MD (D.V.L)<span class="dx">, The West Bengal University of Health
-                      Sciences</span><br>Reg. No. [WBMC NUMBER]</p>
-                </div>
-              </div>
-              <div class="doctor__when">
-                <div class="days" aria-hidden="true">
-                  <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span
-                    class="on">S</span><span>S</span></div>
-                <p class="doctor__days">Saturday</p>
-              </div>
-              <a class="btn-outline" href="#book" aria-label="Book an Appointment with Dr. Shayeri Banerjee"
-                data-doctor="Dr. Shayeri Banerjee">Book<span class="dx"> an Appointment</span></a>
+              <a class="btn-outline" href="#book" aria-label="Book an Appointment with Dr. Kaushiki Hazra Sarkar"
+                data-doctor="Dr. Kaushiki Hazra Sarkar">Book<span class="dx">&nbsp;an Appointment</span></a>
             </article>
 
           </div>
@@ -553,11 +543,6 @@
                 are
                 given.</p>
             </details>
-            <details>
-              <summary>How is privacy handled for sensitive areas?<span class="plus" aria-hidden="true">+</span>
-              </summary>
-              <p>You are draped throughout, and a chaperone can be present if you wish.</p>
-            </details>
           </div>
         </div>
       </section>
@@ -599,6 +584,22 @@
     </div>
 
   </div>
+
+  <!-- Floating call button. It is a child of <body>, not of .lm, because .lm
+       sets container-type: inline-size: that applies layout containment, which
+       makes .lm the containing block for a fixed child, so a fixed button
+       inside it would anchor to the bottom of the page box, not the viewport. -->
+  <a class="callfab callfab--above-bar" href="tel:+917044638444" data-call-cta="floating"
+    aria-label="Call Lumora on 70446 38444" title="Call us on 70446 38444">
+    <svg class="callfab__ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path
+        d="M21.5 16.9v2.8a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 1.6 4a2 2 0 0 1 2-2.2h2.8a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L7.5 9.7a16 16 0 0 0 6 6l1.3-1.1a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.8 2.1z">
+      </path>
+    </svg>
+    <span class="callfab__label">70446&nbsp;38444</span>
+  </a>
+
 </body>
 
 </html>
