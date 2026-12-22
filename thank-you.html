@@ -45,13 +45,18 @@
       gap: 16px;
     }
 
-    .ty .form-done { gap: 16px; }
+    .ty .form-done {
+      gap: 16px;
+    }
 
     @container (max-width: 620px) {
+
       /* The same 20px side padding as the phone layout of the landing page.
          The header, the card and the footer take their phone rules from
          style.css, because they use the same classes. */
-      .lm .ty { padding: 48px 20px; }
+      .lm .ty {
+        padding: 48px 20px;
+      }
     }
   </style>
 
@@ -59,13 +64,24 @@
 </head>
 
 <body>
+
+  <!-- Event snippet for Submit lead form conversion page -->
+  <script>
+    gtag('event', 'conversion', {
+      'send_to': 'AW-18407869725/x_ODCKfuuuccEJ2ax8lE',
+      'value': 1.0,
+      'currency': 'INR'
+    });
+  </script>
+  <!-- End Google Tag Manager (noscript) -->
+
   <div class="lm">
 
     <header class="site-header">
       <div class="site-header__inner">
         <div class="brand">
-          <img class="brand__logo" src="assets/images/lumora-logo.webp"
-            alt="Lumora Skin, Hair and Aesthetics Clinic" width="440" height="256">
+          <img class="brand__logo" src="assets/images/lumora-logo.webp" alt="Lumora Skin, Hair and Aesthetics Clinic"
+            width="440" height="256">
           <div class="house">
             <span class="house__label">From the<br>house of</span>
             <img class="house__logo" src="assets/images/newtown-clinic-logo.webp" alt="The Newtown Clinic" width="452"
